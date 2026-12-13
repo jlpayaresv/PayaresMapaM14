@@ -1,0 +1,2004 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<wfs:WFS_Capabilities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wfs" xmlns:wfs="http://www.opengis.net/wfs" xmlns:ows="http://www.opengis.net/ows" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:guevarat1="guevarat1" xmlns:ChuLao="http://chulao" xmlns:guerrero="guerrero" xmlns:davila_tarea="davila_tarea" xmlns:sinde="sinde" xmlns:cabana="cabana" xmlns:mamani="http://uasb.edu.ec/mamani" xmlns:anamuro="anamuro" xmlns:bogoya="bogoya" xmlns:condarco="http://condarco" xmlns:pinto_tarea_1="pinto_tarea_1" xmlns:Payares="Payares" xmlns:navarro="navarro" xmlns:perez="perez" xmlns:huingo="huingo" xmlns:ramirez="ramirez" xmlns:retamoso="retamoso" xmlns:cassia="cassia" xmlns:huanca="huanca" xmlns:arias="arias" xmlns:lequepi="lequepi" xmlns:mita="mita" xmlns:guevara="guevara" xmlns:salas="salas" xmlns:cotrina="cotrina" xmlns:castaneta="castaneta" xmlns:sandoval="sandoval" xmlns:choque="choque" xmlns:cogollo="cogollo" xmlns:pinto="pinto" xmlns:valenti="valenti" xmlns:ramos="ramos" xmlns:davila="davila" version="1.1.0" xsi:schemaLocation="http://www.opengis.net/wfs https://geoserver.idesinde.com:8443/geoserver/schemas/wfs/1.1.0/wfs.xsd" updateSequence="5804">
+<ows:ServiceIdentification>
+<ows:Title>WFS de Izar Sinde</ows:Title>
+<ows:Abstract>This is the reference implementation of WFS 1.0.0 and WFS 1.1.0, supports all WFS operations including Transaction.</ows:Abstract>
+<ows:Keywords>
+<ows:Keyword>WFS</ows:Keyword>
+<ows:Keyword>WMS</ows:Keyword>
+<ows:Keyword>GEOSERVER</ows:Keyword>
+</ows:Keywords>
+<ows:ServiceType>WFS</ows:ServiceType>
+<ows:ServiceTypeVersion>1.1.0</ows:ServiceTypeVersion>
+<ows:Fees>NONE</ows:Fees>
+<ows:AccessConstraints>NONE</ows:AccessConstraints>
+</ows:ServiceIdentification>
+<ows:ServiceProvider>
+<ows:ProviderName>Universidad Andina Simón Bolivar</ows:ProviderName>
+<ows:ServiceContact>
+<ows:IndividualName>Izar Sinde González</ows:IndividualName>
+<ows:PositionName>Docente de posgrado</ows:PositionName>
+<ows:ContactInfo>
+<ows:Phone>
+<ows:Voice>604082044</ows:Voice>
+<ows:Facsimile/>
+</ows:Phone>
+<ows:Address>
+<ows:DeliveryPoint/>
+<ows:City>Madrid</ows:City>
+<ows:AdministrativeArea>Madrid</ows:AdministrativeArea>
+<ows:PostalCode>28037</ows:PostalCode>
+<ows:Country>España</ows:Country>
+<ows:ElectronicMailAddress>isgtopo@gmail.com</ows:ElectronicMailAddress>
+</ows:Address>
+</ows:ContactInfo>
+</ows:ServiceContact>
+</ows:ServiceProvider>
+<ows:OperationsMetadata>
+<ows:Operation name="GetCapabilities">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+<ows:Parameter name="AcceptVersions">
+<ows:Value>1.0.0</ows:Value>
+<ows:Value>1.1.0</ows:Value>
+</ows:Parameter>
+<ows:Parameter name="AcceptFormats">
+<ows:Value>text/xml</ows:Value>
+</ows:Parameter>
+<ows:Parameter name="Sections">
+<ows:Value>ServiceIdentification</ows:Value>
+<ows:Value>ServiceProvider</ows:Value>
+<ows:Value>OperationsMetadata</ows:Value>
+<ows:Value>FeatureTypeList</ows:Value>
+<ows:Value>Filter_Capabilities</ows:Value>
+</ows:Parameter>
+</ows:Operation>
+<ows:Operation name="DescribeFeatureType">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+<ows:Parameter name="outputFormat">
+<ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+</ows:Parameter>
+</ows:Operation>
+<ows:Operation name="GetFeature">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+<ows:Parameter name="resultType">
+<ows:Value>results</ows:Value>
+<ows:Value>hits</ows:Value>
+</ows:Parameter>
+<ows:Parameter name="outputFormat">
+<ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+<ows:Value>GML2</ows:Value>
+<ows:Value>KML</ows:Value>
+<ows:Value>SHAPE-ZIP</ows:Value>
+<ows:Value>application/gml+xml; version=3.2</ows:Value>
+<ows:Value>application/json</ows:Value>
+<ows:Value>application/vnd.google-earth.kml xml</ows:Value>
+<ows:Value>application/vnd.google-earth.kml+xml</ows:Value>
+<ows:Value>csv</ows:Value>
+<ows:Value>gml3</ows:Value>
+<ows:Value>gml32</ows:Value>
+<ows:Value>json</ows:Value>
+<ows:Value>text/csv</ows:Value>
+<ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+<ows:Value>text/xml; subtype=gml/3.2</ows:Value>
+</ows:Parameter>
+<ows:Constraint name="LocalTraverseXLinkScope">
+<ows:Value>2</ows:Value>
+</ows:Constraint>
+</ows:Operation>
+<ows:Operation name="GetGmlObject">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+</ows:Operation>
+<ows:Operation name="LockFeature">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+<ows:Parameter name="releaseAction">
+<ows:Value>ALL</ows:Value>
+<ows:Value>SOME</ows:Value>
+</ows:Parameter>
+</ows:Operation>
+<ows:Operation name="GetFeatureWithLock">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+<ows:Parameter name="resultType">
+<ows:Value>results</ows:Value>
+<ows:Value>hits</ows:Value>
+</ows:Parameter>
+<ows:Parameter name="outputFormat">
+<ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+<ows:Value>GML2</ows:Value>
+<ows:Value>KML</ows:Value>
+<ows:Value>SHAPE-ZIP</ows:Value>
+<ows:Value>application/gml+xml; version=3.2</ows:Value>
+<ows:Value>application/json</ows:Value>
+<ows:Value>application/vnd.google-earth.kml xml</ows:Value>
+<ows:Value>application/vnd.google-earth.kml+xml</ows:Value>
+<ows:Value>csv</ows:Value>
+<ows:Value>gml3</ows:Value>
+<ows:Value>gml32</ows:Value>
+<ows:Value>json</ows:Value>
+<ows:Value>text/csv</ows:Value>
+<ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+<ows:Value>text/xml; subtype=gml/3.2</ows:Value>
+</ows:Parameter>
+</ows:Operation>
+<ows:Operation name="Transaction">
+<ows:DCP>
+<ows:HTTP>
+<ows:Get xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+<ows:Post xlink:href="https://geoserver.idesinde.com:8443/geoserver/wfs"/>
+</ows:HTTP>
+</ows:DCP>
+<ows:Parameter name="inputFormat">
+<ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+</ows:Parameter>
+<ows:Parameter name="idgen">
+<ows:Value>GenerateNew</ows:Value>
+<ows:Value>UseExisting</ows:Value>
+<ows:Value>ReplaceDuplicate</ows:Value>
+</ows:Parameter>
+<ows:Parameter name="releaseAction">
+<ows:Value>ALL</ows:Value>
+<ows:Value>SOME</ows:Value>
+</ows:Parameter>
+</ows:Operation>
+</ows:OperationsMetadata>
+<FeatureTypeList>
+<Operations>
+<Operation>Query</Operation>
+<Operation>Insert</Operation>
+<Operation>Update</Operation>
+<Operation>Delete</Operation>
+<Operation>Lock</Operation>
+</Operations>
+<FeatureType xmlns:retamoso="retamoso">
+<Name>retamoso:punto_aeropuerto</Name>
+<Title>Aeropuerto Santa Cruz de la Sierra</Title>
+<Abstract>Ubiacion en punto del Aeropuerto Trompillo en el segundo anillo en el municipio de Santa Cruz de la sierra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Punto_Aeropuerto</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.16800944404246 -17.800009046887787</ows:LowerCorner>
+<ows:UpperCorner>-63.16799055595847 -17.799990953111738</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:salas="salas">
+<Name>salas:AreasPCRPB</Name>
+<Title>AreasPCRPB</Title>
+<Abstract>Areas Protegidas cuenca río Peñas Blancas</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>AreasPCRPB</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-84.83546960650536 10.176994358192443</ows:LowerCorner>
+<ows:UpperCorner>-84.59595001673782 10.497259404596985</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:mita="mita">
+<Name>mita:Ayllus</Name>
+<Title>Ayllus</Title>
+<Abstract>Cuatro Ayllus del municipio Chipaya, Bolivia</Abstract>
+<ows:Keywords>
+<ows:Keyword>Ayllus</ows:Keyword>
+<ows:Keyword>Municipio Chipaya</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.23502230692702 -19.313081023927293</ows:LowerCorner>
+<ows:UpperCorner>-67.89172423613584 -18.99739336992834</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cassia="cassia">
+<Name>cassia:Baricentro</Name>
+<Title>Baricentro de cada predio</Title>
+<Abstract>Centroide geométrico que representa el centro matemático del polígono de los predios de la UV-299</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Baricentro</ows:Keyword>
+<ows:Keyword>Manzano</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.22988933911122 -17.870545476544795</ows:LowerCorner>
+<ows:UpperCorner>-63.2241486548042 -17.862093103798127</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramirez="ramirez">
+<Name>ramirez:CASAS_AZOGUES</Name>
+<Title>CASAS_AZOGUES</Title>
+<Abstract>Viviendas del cantón Azogues</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>CASAS_AZOGUES</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.92076964525862 -2.8359327199057662</ows:LowerCorner>
+<ows:UpperCorner>-78.7604676696326 -2.6027742169592134</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cotrina="cotrina">
+<Name>cotrina:caminos_p</Name>
+<Title>Caminos de Roboré</Title>
+<Abstract>Camino principal de Roboré</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>caminos_p</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-60.0319606 -18.6817844</ows:LowerCorner>
+<ows:UpperCorner>-58.8839413 -18.1537137</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:davila_tarea="davila_tarea">
+<Name>davila_tarea:Cantones_Pichincha</Name>
+<Title>Cantones_Pichincha</Title>
+<Abstract>División territorial de segundo nivel y se subdivide en parroquias urbanas y rurales. Es el cantón Pichincha, Ecuador</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Cantones_Pichincha</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+<ows:Keyword>Pichincha</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.37152879151415 -0.6775136805082328</ows:LowerCorner>
+<ows:UpperCorner>-77.8392709753076 0.3270153114675831</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:anamuro="anamuro">
+<Name>anamuro:Centro_poblado</Name>
+<Title>Centro poblado</Title>
+<Abstract>ubicacion de centro poblado de la provincia de juliaca</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Centro_poblado</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-70.81073127743757 -15.948448492805218</ows:LowerCorner>
+<ows:UpperCorner>-70.00734045634357 -15.337096879337286</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:mamani="http://uasb.edu.ec/mamani">
+<Name>mamani:centro_poblados</Name>
+<Title>Centro_poblados</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Centro_poblados</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-71.11916316476017 -18.339012828635145</ows:LowerCorner>
+<ows:UpperCorner>-69.4685439938059 -16.786723104571877</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guevara="guevara">
+<Name>guevara:Cuenca</Name>
+<Title>Cuenca</Title>
+<Abstract>Cuenca de interés en Guápiles, Costa Rica</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Cuenca</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-83.88273230690659 10.188632003941205</ows:LowerCorner>
+<ows:UpperCorner>-83.86420983089052 10.202913807781488</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:Payares="Payares">
+<Name>Payares:Dpto_Bolivar_UTM</Name>
+<Title>Dpto_Bolivar_UTM</Title>
+<Abstract>Contiene el limite del departamento de Bolívar, Colombia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Dpto_Bolivar_UTM</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.70469400187562 6.998011930054377</ows:LowerCorner>
+<ows:UpperCorner>-73.73718977490883 10.781985131811643</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:condarco="http://condarco">
+<Name>condarco:Ejes_Muestreo_LaPatrona</Name>
+<Title>Ejes_Muestreo_LaPatrona</Title>
+<Abstract>Ejes de muestreo para el censo forestal en el predio rural La Patrona.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Ejes_Muestreo_LaPatrona</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-61.57601595434231 -16.54564776956562</ows:LowerCorner>
+<ows:UpperCorner>-61.48554566828733 -16.42012046247866</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:navarro="navarro">
+<Name>navarro:eventos_de_riesgo</Name>
+<Title>Eventos de Riesgo subcuenca Rio Salado</Title>
+<Abstract>Eventos de Riesgo subcuenca Rio Salado</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Eventos_de_Riesgo</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3115</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.47800553170093 1.2432926019966082</ows:LowerCorner>
+<ows:UpperCorner>-77.3701611814556 1.4000079791959226</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cogollo="cogollo">
+<Name>cogollo:Inundacion</Name>
+<Title>Inundacion</Title>
+<Abstract>amenaza por inundacion</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Inundacion</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.6492339260101 8.30850844651978</ows:LowerCorner>
+<ows:UpperCorner>-75.18360956329077 8.641007687776613</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramirez="ramirez">
+<Name>ramirez:LOJA</Name>
+<Title>LOJA</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>LOJA</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.54675942311378 -4.511777365025651</ows:LowerCorner>
+<ows:UpperCorner>-79.09980473653967 -3.6699665111180555</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramirez="ramirez">
+<Name>ramirez:LOJA_RIOS</Name>
+<Title>LOJA_RIOS</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>LOJA_RIOS</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.5464584290955 -4.508887066225167</ows:LowerCorner>
+<ows:UpperCorner>-79.10619569039486 -3.676015105727341</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:mita="mita">
+<Name>mita:Lauca</Name>
+<Title>Lauca</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>Rio Lauca</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.12240197840494 -19.17333641551962</ows:LowerCorner>
+<ows:UpperCorner>-67.8846331692299 -18.9999215499724</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:anamuro="anamuro">
+<Name>anamuro:limite_juliaca</Name>
+<Title>Limite_Juliaca</Title>
+<Abstract>limite del la pronvia de juliaca, Puno, Perú</Abstract>
+<ows:Keywords>
+<ows:Keyword>Juliaca</ows:Keyword>
+<ows:Keyword>features</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-70.89775508770855 -16.03893791277091</ows:LowerCorner>
+<ows:UpperCorner>-69.96069665268038 -15.309420775056251</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:condarco="http://condarco">
+<Name>condarco:Limite_Predial_La_Patrona</Name>
+<Title>Limite_Predial_La_Patrona</Title>
+<Abstract>Límite del predio rural La Patrona.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Limite_Predial_La_Patrona</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-61.57749016374885 -16.547894543572863</ows:LowerCorner>
+<ows:UpperCorner>-61.484563567055 -16.4177674085609</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:huanca="huanca">
+<Name>huanca:Linia_caminos_villa</Name>
+<Title>Linea_caminos</Title>
+<Abstract>Linea caminos villa</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Linia</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.19725997831564 -17.830658531176784</ows:LowerCorner>
+<ows:UpperCorner>-63.18527321720256 -17.821900379055393</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guevara="guevara">
+<Name>guevara:Morfometria</Name>
+<Title>Morfometria</Title>
+<Abstract>Punto de aforo con datos de la morfometria de la cuenca</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Morfometria</ows:Keyword>
+<ows:Keyword>aforo</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-83.86422430741928 10.19787848299464</ows:LowerCorner>
+<ows:UpperCorner>-83.86420604521066 10.197896574036031</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:lequepi="lequepi">
+<Name>lequepi:municipio_tarija</Name>
+<Title>Municipio Tarija</Title>
+<Abstract>Poligono que muestra el limite municipal de Tarija</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>municipio_tarija</ows:Keyword>
+<ows:Keyword>municipio</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.0 -90.0</ows:LowerCorner>
+<ows:UpperCorner>-63.0 -90.0</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:retamoso="retamoso">
+<Name>retamoso:municipio_santacruz</Name>
+<Title>Municipio de Santa Cruz de la Sierra</Title>
+<Abstract>Poligono del Municipio de Santa Cruz de la Sierra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Municipio_SantaCruz</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.285706456571944 -18.026681861896165</ows:LowerCorner>
+<ows:UpperCorner>-62.76378258693473 -17.532194504173845</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:Payares="Payares">
+<Name>Payares:Municipios</Name>
+<Title>Municipios</Title>
+<Abstract>Municipios del norte de Bolívar</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Municipios</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3116</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.70668419746228 9.386380471602276</ows:LowerCorner>
+<ows:UpperCorner>-74.77215509620089 10.802942836817024</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cabana="cabana">
+<Name>cabana:nomenclatura_domiciliaria</Name>
+<Title>Nomenclatura _domiciliaria_de_cañaverales</Title>
+<Abstract>Capa de nomenclaturas domiciliaria del corregimiento de Cañaverales del municipio de San Juan Del Cesar la Guajira</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>DIRECIONES</ows:Keyword>
+<ows:Keyword>Nomenclatura</ows:Keyword>
+<ows:Keyword>Cañaverales</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-34.82178420488466 19.436738837931557</ows:LowerCorner>
+<ows:UpperCorner>-34.815963289106044 19.44195578852967</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cabana="cabana">
+<Name>cabana:Nomenclatura_vial</Name>
+<Title>Nomenclatura vial del cañaverales</Title>
+<Abstract>Capa que representa la red vial de los corregimientos de Cañaverales, municipio de San Juan del Cesar, La Guajira.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>VIAS</ows:Keyword>
+<ows:Keyword>Nomenclatura</ows:Keyword>
+<ows:Keyword>Cañaverales</ows:Keyword>
+<ows:Keyword>Colombia</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-72.84802170270761 10.752414905518426</ows:LowerCorner>
+<ows:UpperCorner>-72.84120309266225 10.758764276046046</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramirez="ramirez">
+<Name>ramirez:POBLADO_LOJA</Name>
+<Title>POBLADO_LOJA</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>POBLADO_LOJA</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.42619366990853 -4.364667064892115</ows:LowerCorner>
+<ows:UpperCorner>-79.17069060297561 -3.7341019313948616</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:Payares="Payares">
+<Name>Payares:Peajes_Bolivar_UTM</Name>
+<Title>Peajes_Bolivar_UTM</Title>
+<Abstract>Contiene la ubicación de los peajes del departamento de Bolívar, Colombia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Peajes_Bolivar_UTM</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.52683008496149 9.681775775174149</ows:LowerCorner>
+<ows:UpperCorner>-74.94495083849621 10.574853885176578</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto="pinto">
+<Name>pinto:poblados_ibarra</Name>
+<Title>Poblados del cantón Ibarra</Title>
+<Abstract>Polígonos urbanos del cantón Ibarra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>poblados_ibarra</ows:Keyword>
+<ows:Keyword>urbano</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.45776583350184 0.3347023178196107</ows:LowerCorner>
+<ows:UpperCorner>-77.9882505640312 0.8580925187808669</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:salas="salas">
+<Name>salas:PobladosCRPB</Name>
+<Title>PobladosCRPB</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>PobladosCRPB</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-84.66978800925388 10.294180270564427</ows:LowerCorner>
+<ows:UpperCorner>-84.45421040644432 10.475289217004947</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:davila_tarea="davila_tarea">
+<Name>davila_tarea:Poblados_Pichincha</Name>
+<Title>Poblados_Pichincha</Title>
+<Abstract>Asentamientos humanos con servicios básicos que se encuentran en el Cantón Pichincha, Ecuador</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Poblados_Pichincha</ows:Keyword>
+<ows:Keyword>Ciudades</ows:Keyword>
+<ows:Keyword>Asentamientos Humanos</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.35387374574891 -0.6374320936035555</ows:LowerCorner>
+<ows:UpperCorner>-78.02848031597186 0.3042727232081915</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:huanca="huanca">
+<Name>huanca:Poligono_villa</Name>
+<Title>Poligono_villa</Title>
+<Abstract>Poligono la villa</Abstract>
+<ows:Keywords>
+<ows:Keyword>Poligono</ows:Keyword>
+<ows:Keyword>features</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.199738598526814 -17.832893914151644</ows:LowerCorner>
+<ows:UpperCorner>-63.18527702281494 -17.821162745206216</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:castaneta="castaneta">
+<Name>castaneta:Poligonos</Name>
+<Title>Poligonos</Title>
+<Abstract>Poligonos de Huarina</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Poligonos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.60220600695601 -16.191524879663344</ows:LowerCorner>
+<ows:UpperCorner>-68.60108815136739 -16.1904597422023</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto="pinto">
+<Name>pinto:canton_ibarra</Name>
+<Title>Polígono del cantón Ibarra</Title>
+<Abstract>Polígono del cantón Ibarra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>canton_ibarra</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.45965531118894 0.1526782659703195</ows:LowerCorner>
+<ows:UpperCorner>-77.96208002661945 0.87599578685027</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:Payares="Payares">
+<Name>Payares:Precipitacion</Name>
+<Title>Precipitación</Title>
+<Abstract>Precipitación del norte de Bolívar</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Precipitaci%C3%B3n</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3116</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.5533539085119 8.914317815228134</ows:LowerCorner>
+<ows:UpperCorner>-74.43284128656929 10.711904877936574</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cassia="cassia">
+<Name>cassia:Predio</Name>
+<Title>Predios Censados UV-299</Title>
+<Abstract>Predios Censados de la Unidad Vecinal 299, del municipio de Santa Cruz de la Sierra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Predio</ows:Keyword>
+<ows:Keyword>Manzano</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.23007846934733 -17.870902268184402</ows:LowerCorner>
+<ows:UpperCorner>-63.22400350986574 -17.86187097447198</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:lequepi="lequepi">
+<Name>lequepi:presas_tarija</Name>
+<Title>Presas Tarija</Title>
+<Abstract>Muestra los puntos donde se encuentran las presas en el el municipio</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>presas_tarija</ows:Keyword>
+<ows:Keyword>agua</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.0 -90.0</ows:LowerCorner>
+<ows:UpperCorner>-63.0 -90.0</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:castaneta="castaneta">
+<Name>castaneta:Puntos</Name>
+<Title>Puntos</Title>
+<Abstract>Vertices de Huarina</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Puntos</ows:Keyword>
+<ows:Keyword>Bolivia</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.60426973483146 -16.191420928619717</ows:LowerCorner>
+<ows:UpperCorner>-68.6022057744927 -16.190675011443222</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:huanca="huanca">
+<Name>huanca:Puntos_villa</Name>
+<Title>Puntos_villa</Title>
+<Abstract>Puntos_villa</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Puntos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.19231530318494 -17.826673807547245</ows:LowerCorner>
+<ows:UpperCorner>-63.185092443099556 -17.82181133329153</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:navarro="navarro">
+<Name>navarro:red_de_drenaje</Name>
+<Title>Red de Drenaje</Title>
+<Abstract>Red de drenaje subcuenca Rio Blanco</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Red%20de%20Drenaje</ows:Keyword>
+<ows:Keyword>drenaje</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3115</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.48095400028551 1.2284034523313265</ows:LowerCorner>
+<ows:UpperCorner>-77.36372966783146 1.4105627290265466</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guevara="guevara">
+<Name>guevara:reddrenajecuenca</Name>
+<Title>Red de drenaje de la cuenca en Guápiles, Costa Rica</Title>
+<Abstract>Red de dreanaje de la cuenca de interés en Guápiles, Costa Rica</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>RedDrenajeCuenca</ows:Keyword>
+<ows:Keyword>rios</ows:Keyword>
+<ows:Keyword>drenajes</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-83.87857843614596 10.191480149279524</ows:LowerCorner>
+<ows:UpperCorner>-83.8642114159741 10.199171273899875</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramos="ramos">
+<Name>ramos:rios_l</Name>
+<Title>Rios Línea</Title>
+<Abstract>Ríos Línea a escala 1/100000. de la provincia de Arequipa, en el departamento de Arequipa - Perú.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Rios_L</ows:Keyword>
+<ows:Keyword>Rios Aqp</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-72.28340193419506 -16.798296917630033</ows:LowerCorner>
+<ows:UpperCorner>-70.81214583299999 -15.928281666999965</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:Payares="Payares">
+<Name>Payares:Rios_Bolivar_UTM</Name>
+<Title>Rios_Bolivar_UTM</Title>
+<Abstract>Contiene los ríos del departamento de Bolívar, Colombia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Rios_Bolivar_UTM</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.5667741275715 7.000706446622305</ows:LowerCorner>
+<ows:UpperCorner>-73.73968761387793 10.781291669877563</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:anamuro="anamuro">
+<Name>anamuro:rios</Name>
+<Title>Río de la provincia de Juliaca</Title>
+<Abstract>Ñineas que representa el curso de ríos de la provincia de juliaca.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Rios</ows:Keyword>
+<ows:Keyword>river</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-70.8884265518045 -16.03799308180515</ows:LowerCorner>
+<ows:UpperCorner>-69.98731507392907 -15.405565097263707</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:salas="salas">
+<Name>salas:rioscrpb</Name>
+<Title>Ríos cuenca del Peñas Blancas</Title>
+<Abstract>Ríos y quebradas de la cuenca del río Peñas Blancas</Abstract>
+<ows:Keywords>
+<ows:Keyword>RiosCRPB</ows:Keyword>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>rios</ows:Keyword>
+<ows:Keyword>rios</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-84.78763318524153 10.254016447228526</ows:LowerCorner>
+<ows:UpperCorner>-84.4661384657302 10.523319638977396</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto="pinto">
+<Name>pinto:rios_ibarra</Name>
+<Title>Ríos del cantón Ibarra en Ecuador</Title>
+<Abstract>Líneas que representan los ríos del Cantón Ibarra en Ecuador.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>rios_ibarra</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.45948732663004 0.1551158333670577</ows:LowerCorner>
+<ows:UpperCorner>-77.96246186360682 0.8744489740345269</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:navarro="navarro">
+<Name>navarro:subcuenca_rio_salado</Name>
+<Title>Subcuenca Rio Salado</Title>
+<Abstract>Delimitación subcuenca Rio Blanco</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Subcuenca_R%C3%ADo_Salado</ows:Keyword>
+<ows:Keyword>subcuenca</ows:Keyword>
+<ows:Keyword>rio</ows:Keyword>
+<ows:Keyword>rio</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3115</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.48293937787088 1.2265982370306419</ows:LowerCorner>
+<ows:UpperCorner>-77.36319544916748 1.4136195079041023</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:mamani="http://uasb.edu.ec/mamani">
+<Name>mamani:tacna</Name>
+<Title>Tacna</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Tacna</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-71.13944335599996 -18.35092773599996</ows:LowerCorner>
+<ows:UpperCorner>-69.46731635399993 -16.770431609999946</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:condarco="http://condarco">
+<Name>condarco:Vertices_La_Patrona</Name>
+<Title>Vertices_La_Patrona</Title>
+<Abstract>Vértices catastrales del predio rural La Patrona.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vertices_La_Patrona</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-61.57749016374885 -16.547894543572863</ows:LowerCorner>
+<ows:UpperCorner>-61.484563567055 -16.417767408560906</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:Payares="Payares">
+<Name>Payares:Vias</Name>
+<Title>Vias</Title>
+<Abstract>Vías del norte de Bolívar</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vias</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3116</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.68643330269023 8.81761285287847</ows:LowerCorner>
+<ows:UpperCorner>-74.40092224141742 10.813606599036651</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:perez="perez">
+<Name>perez:vias</Name>
+<Title>Vias</Title>
+<Abstract>Identificación y caracterización de las vías de acceso y circulación, considerando su tipo, jerarquía y estado de conservación.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vias</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32718</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.06090514546733 -12.070312636258157</ows:LowerCorner>
+<ows:UpperCorner>-77.04138356621715 -12.049051499663346</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:davila="davila">
+<Name>davila:vias</Name>
+<Title>Vias</Title>
+<Abstract>Espacios destinados para el tránsito de vehículos, peatones o animales, en San Gabriel, cantón Montufar, Ecuador.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>via</ows:Keyword>
+<ows:Keyword>San Gabriel</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.83695877381408 0.5974124750310525</ows:LowerCorner>
+<ows:UpperCorner>-77.83383676642104 0.5997219863530006</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:retamoso="retamoso">
+<Name>retamoso:vias_fundamentales</Name>
+<Title>Vias Fundamentales en Santa Cruz de la Sierra</Title>
+<Abstract>Rutas principales de Bolivia, que atraviesan el municipio de Santa Cruz de la Sierra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vias_Fundamentales</ows:Keyword>
+<ows:Keyword>isolineas</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.23918172633348 -17.839231961974853</ows:LowerCorner>
+<ows:UpperCorner>-63.054743541901566 -17.646271717890038</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:lequepi="lequepi">
+<Name>lequepi:vias_tarija</Name>
+<Title>Vias Tarija</Title>
+<Abstract>Lineas de las vías principales y secundarias del municipio de Tarija</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>vias_tarija</ows:Keyword>
+<ows:Keyword>vias</ows:Keyword>
+<ows:Keyword>caminos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-65.04877899999993 -21.779052999999923</ows:LowerCorner>
+<ows:UpperCorner>-64.17107514299994 -21.132490999999956</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:castaneta="castaneta">
+<Name>castaneta:lineal</Name>
+<Title>Vias de Huarina</Title>
+<Abstract>Avenida principal del Municipio de Huarina a una altura de 3680 msnm aprox.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vias</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.60533561577131 -16.192680601386005</ows:LowerCorner>
+<ows:UpperCorner>-68.60141406173292 -16.1901968808012</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cassia="cassia">
+<Name>cassia:vias</Name>
+<Title>Vias de la UV-299</Title>
+<Abstract>Vias secundarias y calles de la Unidad Vecinal 299, del municipio de Santa Cruz de la Sierra.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vias</ows:Keyword>
+<ows:Keyword>calles</ows:Keyword>
+<ows:Keyword>Material</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.23031900705833 -17.870956157428225</ows:LowerCorner>
+<ows:UpperCorner>-63.223967286727536 -17.86161452389133</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:davila_tarea="davila_tarea">
+<Name>davila_tarea:Vias_Pichincha</Name>
+<Title>Vias_Pichincha</Title>
+<Abstract>Infraestructura destinada para la circulación de personas, vehículos y mercancías del cantón Pichincha, Ecuador.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Vias_Pichincha</ows:Keyword>
+<ows:Keyword>Caminos</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+<ows:Keyword>Pichincha</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.36749022159228 -0.6526505753839391</ows:LowerCorner>
+<ows:UpperCorner>-77.88762426324578 0.3246286354230116</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:navarro="navarro">
+<Name>navarro:zonificacion_climatica</Name>
+<Title>Zonificación Climática subcuenca Rio Salado</Title>
+<Abstract>Zonificación Climática subcuenca Rio Salado</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Zonificacion%20Climatica</ows:Keyword>
+<ows:Keyword>zonificación</ows:Keyword>
+<ows:Keyword>Climática</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:3115</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.48293937787086 1.2265982370306507</ows:LowerCorner>
+<ows:UpperCorner>-77.36319544916748 1.4136195079040887</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:davila="davila">
+<Name>davila:alcantarillas</Name>
+<Title>alcantarillas - San Gabriel, Montufar</Title>
+<Abstract>Red de tuberías y pozos de inspección que transportan aguas servidas por gravedad hacia plantas de tratamiento.</Abstract>
+<ows:Keywords>
+<ows:Keyword>alcantarillas</ows:Keyword>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Montufar</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.83591313277957 0.597040605344976</ows:LowerCorner>
+<ows:UpperCorner>-77.83433109739245 0.5988811220748378</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ChuLao="http://chulao">
+<Name>ChuLao:aoi_parcelas</Name>
+<Title>aoi_parcelas</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>aoi_parcelas</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.47535250281501 -8.975415631967294</ows:LowerCorner>
+<ows:UpperCorner>-75.39008157708713 -8.74790146295621</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guerrero="guerrero">
+<Name>guerrero:lineas</Name>
+<Title>calles y carreras de la cuidad de Buenaventura colombia</Title>
+<Abstract>calles y carreras del casco urbano de la cuidad de buenaventura colombia</Abstract>
+<ows:Keywords>
+<ows:Keyword>lineas</ows:Keyword>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Colombia</ows:Keyword>
+<ows:Keyword>BUENAVENTURA</ows:Keyword>
+<ows:Keyword>calles</ows:Keyword>
+<ows:Keyword>carrera</ows:Keyword>
+<ows:Keyword>avenidas</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.07947609871812 3.8550983164443706</ows:LowerCorner>
+<ows:UpperCorner>-76.97235486636764 3.892447348869209</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guevara="guevara">
+<Name>guevara:caminos</Name>
+<Title>caminos</Title>
+<Abstract>Caminos de interés en la comunidad de Jiménez de Pococí, Limón, CR</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>caminos</ows:Keyword>
+<ows:Keyword>Jiménez</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-83.74599220095222 10.206919513448664</ows:LowerCorner>
+<ows:UpperCorner>-83.73955155659777 10.211697174775187</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:choque="choque">
+<Name>choque:RVD_MAY_2022</Name>
+<Title>caminos_2022</Title>
+<Abstract>caminos del municipio de el puente</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>RVD_MAY_2022</ows:Keyword>
+<ows:Keyword>camino</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.0 -90.0</ows:LowerCorner>
+<ows:UpperCorner>-63.0 -90.0</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramirez="ramirez">
+<Name>ramirez:canton_azogues</Name>
+<Title>canton_azogues</Title>
+<Abstract>Cantón Azogues, provincia del Cañar, sur del Eucador</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>AZOGUES</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.92890734432127 -2.836907815315742</ows:LowerCorner>
+<ows:UpperCorner>-78.5689578927594 -2.4259948063454275</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto_tarea_1="pinto_tarea_1">
+<Name>pinto_tarea_1:canton_ibarra</Name>
+<Title>canton_ibarra</Title>
+<Abstract>Polígono del cantón Ibarra</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>canton_ibarra</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32617</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.459655 0.152679</ows:LowerCorner>
+<ows:UpperCorner>-77.96208 0.875996</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramos="ramos">
+<Name>ramos:ccpp_p</Name>
+<Title>ccpp_p</Title>
+<Abstract>Centros Poblados de la Provincia de Arequipa, Dpto. de Arequipa, Perú. a escala 1/100000</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>CCPP_P</ows:Keyword>
+<ows:Keyword>Ccpp Aqp</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-72.25766236699997 -16.74506835899996</ows:LowerCorner>
+<ows:UpperCorner>-70.82661127299997 -15.92869049799998</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:mita="mita">
+<Name>mita:Centros%20Poblados</Name>
+<Title>centros_poblados</Title>
+<Abstract>Nombres de los Ayllus del municipio Chipaya, Bolivia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Centros%20Poblados</ows:Keyword>
+<ows:Keyword>Bolivia</ows:Keyword>
+<ows:Keyword>municipio_chipaya</ows:Keyword>
+<ows:Keyword>municipio_chipaya</ows:Keyword>
+<ows:Keyword>Ayllus</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.14005686159274 -19.13015842842127</ows:LowerCorner>
+<ows:UpperCorner>-67.94498934999694 -19.04431837425311</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guerrero="guerrero">
+<Name>guerrero:puntos</Name>
+<Title>colegios oficiales de la cuidad de buenaventura colombia en su zona urbana</Title>
+<Abstract>colegios oficiales de la cuidad de buenaventura colombia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>puntos</ows:Keyword>
+<ows:Keyword>Colombia</ows:Keyword>
+<ows:Keyword>BUENAVENTURA</ows:Keyword>
+<ows:Keyword>colegios</ows:Keyword>
+<ows:Keyword>educacion</ows:Keyword>
+<ows:Keyword>planteles</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.07601746407067 3.8320247336485633</ows:LowerCorner>
+<ows:UpperCorner>-76.9756288042928 3.89083766912166</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cotrina="cotrina">
+<Name>cotrina:comunidades_robore</Name>
+<Title>comunidades_robore</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>comunidades_robore</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-60.06333831 -18.58093099</ows:LowerCorner>
+<ows:UpperCorner>-59.16471581 -17.7804184</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramirez="ramirez">
+<Name>ramirez:cv_azogues</Name>
+<Title>cv_azogues</Title>
+<Abstract>Curvas de nivel de la ciudad de Azogues, obtenido del IGM Ecuador</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>CV_AZOGUES</ows:Keyword>
+<ows:Keyword>countour</ows:Keyword>
+<ows:Keyword>CN</ows:Keyword>
+<ows:Keyword>Azogues</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.92672105038251 -2.8368312287194217</ows:LowerCorner>
+<ows:UpperCorner>-78.64543986845153 -2.426144594476886</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:bogoya="bogoya">
+<Name>bogoya:dano_bien_civil_narino</Name>
+<Title>dano_bien_civil_narino</Title>
+<Abstract>Registra las afectaciones, de forma total o parcial en el departamento de Nariño-Colombia. Infligidas entre los años 2000-2024, sobre bienes materiales que no constituyen objetivos militares y que, bajo el amparo del Derecho Internacional Humanitario (DIH), están protegidos de cualquier ataque o represalia por los actores armados.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>dano_bien_civil_narino</ows:Keyword>
+<ows:Keyword>Narino</ows:Keyword>
+<ows:Keyword>Violencia</ows:Keyword>
+<ows:Keyword>DDHH</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4686</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.77910634499995 0.4977084649838783</ows:LowerCorner>
+<ows:UpperCorner>-76.92335262099994 2.5602733299453417</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:perez="perez">
+<Name>perez:delictivos</Name>
+<Title>delictivos</Title>
+<Abstract>Identificación y descripción de los lugares donde se registran hechos delictivos, considerando su ubicación y tipo de incidencia.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Delictivos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32718</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.06078259874911 -12.067353397448695</ows:LowerCorner>
+<ows:UpperCorner>-77.04177869472845 -12.0524475127365</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:arias="arias">
+<Name>arias:ejes_vias</Name>
+<Title>ejes_vias</Title>
+<Abstract>Líneas de ejes de vías de calles urbanas de Barrio Progreso</Abstract>
+<ows:Keywords>
+<ows:Keyword>ejes_vias</ows:Keyword>
+<ows:Keyword>features</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-62.621685676124436 -16.903652419087578</ows:LowerCorner>
+<ows:UpperCorner>-62.617337469678056 -16.900155034295334</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:choque="choque">
+<Name>choque:provincia_guarayos</Name>
+<Title>guarayos</Title>
+<Abstract>limite politico guarayos</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>PROVINCIA_GUARAYOS</ows:Keyword>
+<ows:Keyword>guarayos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.0 -90.0</ows:LowerCorner>
+<ows:UpperCorner>-63.0 -90.0</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guevara="guevara">
+<Name>guevara:iglesia</Name>
+<Title>iglesia</Title>
+<Abstract>Se refiere a la Iglesia Católica de la comunidad de Jiménez, Pococí, Limón CR</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>iglesia</ows:Keyword>
+<ows:Keyword>Jiménez</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-83.74163033200287 10.207571729198518</ows:LowerCorner>
+<ows:UpperCorner>-83.74085110263404 10.20806276322153</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cogollo="cogollo">
+<Name>cogollo:infraestructura</Name>
+<Title>infraestructura de alto impacto</Title>
+<Abstract>Infraestructura de alto impacto en el municipio de pueblo nuevo cordoba-colombia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Infraestructura</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.5251321593539 8.401461577183202</ows:LowerCorner>
+<ows:UpperCorner>-75.40841047405931 8.628582719580995</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cogollo="cogollo">
+<Name>cogollo:instituciones_educativas</Name>
+<Title>instituciones_educativas</Title>
+<Abstract>instituciones educativas</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Instituciones_Educativa</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.59085181 8.317475249729545</ows:LowerCorner>
+<ows:UpperCorner>-75.24123676 8.581447699721217</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ramos="ramos">
+<Name>ramos:lagos_a</Name>
+<Title>lagos_a</Title>
+<Abstract>Lago Area, de la Provincia de Arequipa, Dpto. Arequipa, Perú - a escala 1/100000</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Lagos_A</ows:Keyword>
+<ows:Keyword>lago Aqp</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-71.756683333 -16.529854721999943</ows:LowerCorner>
+<ows:UpperCorner>-70.84531861099995 -15.946278610999926</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cotrina="cotrina">
+<Name>cotrina:limite_municipal_robore</Name>
+<Title>limite_municipal_robore</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>limite_municipal_robore</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-60.117512578999914 -18.669680277999955</ows:LowerCorner>
+<ows:UpperCorner>-58.960924997999946 -17.640241188999916</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ChuLao="http://chulao">
+<Name>ChuLao:linderos_parcelas</Name>
+<Title>linderos_parcelas</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>linderos_parcelas</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32718</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.45501483721526 -8.970888353651715</ows:LowerCorner>
+<ows:UpperCorner>-75.39463214217692 -8.75244887247451</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:arias="arias">
+<Name>arias:lotes</Name>
+<Title>lotes</Title>
+<Abstract>Los lotes urbanos pertenecen al Barrio Progreso</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>lotes</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-62.6210931228401 -16.903505948801033</ows:LowerCorner>
+<ows:UpperCorner>-62.61774388956214 -16.90034413841378</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:sandoval="sandoval">
+<Name>sandoval:lotes</Name>
+<Title>lotes</Title>
+<Abstract>predios de la ciudadela</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>lotes</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.9003323267831 -2.2443304297768845</ows:LowerCorner>
+<ows:UpperCorner>-79.89704318116935 -2.241416699274117</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:valenti="valenti">
+<Name>valenti:linea_ejes_via</Name>
+<Title>líneas ejes de vida</Title>
+<Abstract>Líneas de vida de los manzanos de una zona de El Alto Bolivia</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>linea_ejes_via</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.19928419994324 -16.46875791713551</ows:LowerCorner>
+<ows:UpperCorner>-68.19464552697632 -16.46544066353086</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:perez="perez">
+<Name>perez:manzana</Name>
+<Title>manzana</Title>
+<Abstract>Identificación y descripción de las manzanas urbanas, considerando la zonificación y los usos de suelo establecidos.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Manzana</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32718</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.06080700032453 -12.070067681645826</ows:LowerCorner>
+<ows:UpperCorner>-77.04165967414474 -12.04923401013418</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:arias="arias">
+<Name>arias:manzanas</Name>
+<Title>manzanas</Title>
+<Abstract>las manzanas son del barrio progreso</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>manzanas</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-62.62146903479352 -16.903506644350195</ows:LowerCorner>
+<ows:UpperCorner>-62.617743889561 -16.90034413841378</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:davila="davila">
+<Name>davila:manzanas</Name>
+<Title>manzanas Gan Gabriel, Montufar</Title>
+<Abstract>Espacio geográfico delimitado por vías que contiene lotes</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>manzanas</ows:Keyword>
+<ows:Keyword>Ecuador</ows:Keyword>
+<ows:Keyword>Montufar</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.83693250568241 0.5974536199177997</ows:LowerCorner>
+<ows:UpperCorner>-77.83403502220916 0.5999145538097214</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:cabana="cabana">
+<Name>cabana:manzanas_prediales</Name>
+<Title>manzanas_prediales</Title>
+<Abstract>Capa geográfica de manzanas prediales del corregimientos de cañaverales del municipio de San Juan del Cesar, La Guajira.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>MANZANAS</ows:Keyword>
+<ows:Keyword>Cañaverales</ows:Keyword>
+<ows:Keyword>Colombia</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-72.84810648000595 10.752473978403252</ows:LowerCorner>
+<ows:UpperCorner>-72.84134255425126 10.758651599221876</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:bogoya="bogoya">
+<Name>bogoya:narino_departamento</Name>
+<Title>narino_departamento</Title>
+<Abstract>Representa la delimitación de la entidad territorial de segundo nivel (Departamento de Nariño) mediante un polígono geométrico. Define el alcance jurisdiccional de sus 64 municipios dentro del territorio de la República de Colombia.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>narino_departamento</ows:Keyword>
+<ows:Keyword>Departamento</ows:Keyword>
+<ows:Keyword>Narino</ows:Keyword>
+<ows:Keyword>Division poltico administrativo</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.01433287009134 0.3614078789534098</ows:LowerCorner>
+<ows:UpperCorner>-76.83225176785291 2.6887658011368187</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:arias="arias">
+<Name>arias:nodos_vias</Name>
+<Title>nodos_vias</Title>
+<Abstract>Estos puntos son los nodos de la intersección de los ejes de vías</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>nodos_vias</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-62.621685676124436 -16.903652419087578</ows:LowerCorner>
+<ows:UpperCorner>-62.617337469678056 -16.900155034295334</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:valenti="valenti">
+<Name>valenti:poligon_manzanos</Name>
+<Title>poligon_manzanos</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>poligon_manzanos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.19880555210476 -16.46865960508624</ows:LowerCorner>
+<ows:UpperCorner>-68.1946433343591 -16.465467845580253</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guerrero="guerrero">
+<Name>guerrero:poligonos</Name>
+<Title>poligonos del perimetro de la cuidad de buenaventura colombia</Title>
+<Abstract>poligono de la zona urbana de buenaventura colombia DE</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>poligonos</ows:Keyword>
+<ows:Keyword>Colombia</ows:Keyword>
+<ows:Keyword>Colombia</ows:Keyword>
+<ows:Keyword>buenaventura</ows:Keyword>
+<ows:Keyword>poligono</ows:Keyword>
+<ows:Keyword>perimetro</ows:Keyword>
+<ows:Keyword>perimetro</ows:Keyword>
+<ows:Keyword>urbano</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32618</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-77.08222127263768 3.8387300700782547</ows:LowerCorner>
+<ows:UpperCorner>-76.96534078986872 3.8961696503632184</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:valenti="valenti">
+<Name>valenti:punto_area_verde</Name>
+<Title>punto_area_verde</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>punto_area_verde</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-68.19921005940688 -16.46774167287721</ows:LowerCorner>
+<ows:UpperCorner>-68.19787528559742 -16.46650642802992</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:guevara="guevara">
+<Name>guevara:puntos</Name>
+<Title>puntos</Title>
+<Abstract>Se refiere a los puntos de interés en la comunidad de Jiménez de Pococí, Limón, Costa Rica</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>puntos</ows:Keyword>
+<ows:Keyword>JIménez</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:5367</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-83.74379272273654 10.20779899801677</ows:LowerCorner>
+<ows:UpperCorner>-83.7399608990743 10.211327044974304</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:sandoval="sandoval">
+<Name>sandoval:puntos</Name>
+<Title>puntos</Title>
+<Abstract>postes de luz</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>puntos</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.90021181374887 -2.2437386896819995</ows:LowerCorner>
+<ows:UpperCorner>-79.89756755326955 -2.2415918222510527</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:ChuLao="http://chulao">
+<Name>ChuLao:puntos_parcelas</Name>
+<Title>puntos_parcelas</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>puntos_parcelas</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32718</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-75.4707979974005 -8.97078849035317</ows:LowerCorner>
+<ows:UpperCorner>-75.3949780563744 -8.752836611482286</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto_tarea_1="pinto_tarea_1">
+<Name>pinto_tarea_1:red_vial</Name>
+<Title>red_vial</Title>
+<Abstract>Red vial del cantón Ibarra (OSM)</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>red_vial</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32617</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.45209000821791 0.1648706035091924</ows:LowerCorner>
+<ows:UpperCorner>-77.96291957121151 0.8720484654731508</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:mamani="http://uasb.edu.ec/mamani">
+<Name>mamani:rios_tacna</Name>
+<Title>rios_tacna</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>Rios_tacna</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32719</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-70.96415093016532 -18.320133495627992</ows:LowerCorner>
+<ows:UpperCorner>-69.46820328960048 -16.808310305243932</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto_tarea_1="pinto_tarea_1">
+<Name>pinto_tarea_1:servicios_esenciales</Name>
+<Title>servicios_esenciales</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>servicios_esenciales</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32617</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.45181250734436 0.1962379466518067</ows:LowerCorner>
+<ows:UpperCorner>-77.99431753651103 0.8717216999999954</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:choque="choque">
+<Name>choque:vertice_de_toponimia</Name>
+<Title>toponimia</Title>
+<Abstract>vertices de toponimia de el puente</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>VERTICES_DE_TOPONIMIA</ows:Keyword>
+<ows:Keyword>toponimia</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32720</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-63.45720416580828 -16.590254331512153</ows:LowerCorner>
+<ows:UpperCorner>-62.700108989100904 -16.490848682449723</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:sandoval="sandoval">
+<Name>sandoval:vias</Name>
+<Title>vias</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>vias</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32717</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-79.90045228350571 -2.2443714739002765</ows:LowerCorner>
+<ows:UpperCorner>-79.89699882837776 -2.241402361080647</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:bogoya="bogoya">
+<Name>bogoya:vias_narino</Name>
+<Title>vias_narino</Title>
+<Abstract>Infraestructura de transporte terrestre (malla vial, carreteras, calles y caminos) representada mediante ejes de línea, cuyo límite geográfico está estrictamente restringido al perímetro político-administrativo del departamento de Nariño.</Abstract>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>vias_narino</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:4326</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.80131238569999 0.6705055601347644</ows:LowerCorner>
+<ows:UpperCorner>-76.96313370821277 2.0468700953246617</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+<FeatureType xmlns:pinto_tarea_1="pinto_tarea_1">
+<Name>pinto_tarea_1:zonas_residenciales</Name>
+<Title>zonas_residenciales</Title>
+<Abstract/>
+<ows:Keywords>
+<ows:Keyword>features</ows:Keyword>
+<ows:Keyword>zonas_residenciales</ows:Keyword>
+</ows:Keywords>
+<DefaultSRS>urn:x-ogc:def:crs:EPSG:32617</DefaultSRS>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-78.4541406295322 0.2896420921658922</ows:LowerCorner>
+<ows:UpperCorner>-77.9629168019083 0.8754980826555737</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</FeatureType>
+</FeatureTypeList>
+<ogc:Filter_Capabilities>
+<ogc:Spatial_Capabilities>
+<ogc:GeometryOperands>
+<ogc:GeometryOperand>gml:Envelope</ogc:GeometryOperand>
+<ogc:GeometryOperand>gml:Point</ogc:GeometryOperand>
+<ogc:GeometryOperand>gml:LineString</ogc:GeometryOperand>
+<ogc:GeometryOperand>gml:Polygon</ogc:GeometryOperand>
+</ogc:GeometryOperands>
+<ogc:SpatialOperators>
+<ogc:SpatialOperator name="Disjoint"/>
+<ogc:SpatialOperator name="Equals"/>
+<ogc:SpatialOperator name="DWithin"/>
+<ogc:SpatialOperator name="Beyond"/>
+<ogc:SpatialOperator name="Intersects"/>
+<ogc:SpatialOperator name="Touches"/>
+<ogc:SpatialOperator name="Crosses"/>
+<ogc:SpatialOperator name="Within"/>
+<ogc:SpatialOperator name="Contains"/>
+<ogc:SpatialOperator name="Overlaps"/>
+<ogc:SpatialOperator name="BBOX"/>
+</ogc:SpatialOperators>
+</ogc:Spatial_Capabilities>
+<ogc:Scalar_Capabilities>
+<ogc:LogicalOperators/>
+<ogc:ComparisonOperators>
+<ogc:ComparisonOperator>LessThan</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>GreaterThan</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>LessThanEqualTo</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>GreaterThanEqualTo</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>EqualTo</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>NotEqualTo</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>Like</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>Between</ogc:ComparisonOperator>
+<ogc:ComparisonOperator>NullCheck</ogc:ComparisonOperator>
+</ogc:ComparisonOperators>
+<ogc:ArithmeticOperators>
+<ogc:SimpleArithmetic/>
+<ogc:Functions>
+<ogc:FunctionNames>
+<ogc:FunctionName nArgs="1">abs</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">abs_2</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">abs_3</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">abs_4</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">acos</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">AddCoverages</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">Affine</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Aggregate</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">And</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Area</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">area2</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">AreaGrid</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">array</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">asin</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">atan</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">atan2</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">attributeCount</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">BandMerge</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">BandSelect</ogc:FunctionName>
+<ogc:FunctionName nArgs="-6">BarnesSurface</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">between</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">boundary</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">boundaryDimension</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">boundedBy</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Bounds</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">buffer</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">BufferFeatureCollection</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">bufferWithSegments</ogc:FunctionName>
+<ogc:FunctionName nArgs="7">Categorize</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">ceil</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Centroid</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">classify</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">ClassifyByRange</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Clip</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">CollectGeometries</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Average</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Bounds</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Count</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Max</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Median</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Min</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Nearest</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Sum</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Collection_Unique</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Concatenate</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">contains</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">Contour</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">contrast</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">convert</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">convexHull</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">ConvolveCoverage</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">cos</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">Count</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">CoverageClassStats</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">CropCoverage</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">crosses</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">darken</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">dateDifference</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">dateFormat</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">dateParse</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">desaturate</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">difference</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">dimension</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">disjoint</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">disjoint3D</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">distance</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">distance3D</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">double2bool</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">endAngle</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">endPoint</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">env</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">envelope</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">EqualArea</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">EqualInterval</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">equalsExact</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">equalsExactTolerance</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">equalTo</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">exp</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">exteriorRing</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">Feature</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">FeatureClassStats</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">floor</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">geometry</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">geometryType</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">geomFromWKT</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">geomLength</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">getGeometryN</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">getX</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">getY</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">getz</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">grayscale</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">greaterEqualThan</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">greaterThan</ogc:FunctionName>
+<ogc:FunctionName nArgs="-3">Grid</ogc:FunctionName>
+<ogc:FunctionName nArgs="-4">GroupCandidateSelection</ogc:FunctionName>
+<ogc:FunctionName nArgs="-5">Heatmap</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">hsl</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">id</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">IEEEremainder</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">if_then_else</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">in</ogc:FunctionName>
+<ogc:FunctionName nArgs="11">in10</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">in2</ogc:FunctionName>
+<ogc:FunctionName nArgs="4">in3</ogc:FunctionName>
+<ogc:FunctionName nArgs="5">in4</ogc:FunctionName>
+<ogc:FunctionName nArgs="6">in5</ogc:FunctionName>
+<ogc:FunctionName nArgs="7">in6</ogc:FunctionName>
+<ogc:FunctionName nArgs="8">in7</ogc:FunctionName>
+<ogc:FunctionName nArgs="9">in8</ogc:FunctionName>
+<ogc:FunctionName nArgs="10">in9</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">inArray</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">InclusionFeatureCollection</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">int2bbool</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">int2ddouble</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">interiorPoint</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">interiorRingN</ogc:FunctionName>
+<ogc:FunctionName nArgs="-5">Interpolate</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">intersection</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">IntersectionFeatureCollection</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">intersects</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">intersects3D</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isCached</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isClosed</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">isCoverage</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isEmpty</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isInstanceOf</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">isLike</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isNull</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">isometric</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isRing</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isSimple</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">isValid</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">isWithinDistance</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">isWithinDistance3D</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Jenks</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">Jiffle</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">jsonPointer</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">lapply</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">length</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">lessEqualThan</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">lessThan</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">lighten</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">list</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">listMultiply</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">litem</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">literate</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">log</ogc:FunctionName>
+<ogc:FunctionName nArgs="4">LRSGeocode</ogc:FunctionName>
+<ogc:FunctionName nArgs="-4">LRSMeasure</ogc:FunctionName>
+<ogc:FunctionName nArgs="5">LRSSegment</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">mapGet</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">max</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">max_2</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">max_3</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">max_4</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">min</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">min_2</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">min_3</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">min_4</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">mincircle</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">minimumdiameter</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">minrectangle</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">mix</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">modulo</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">MultiplyCoverages</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Nearest</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">NormalizeCoverage</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">not</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">notEqualTo</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">numberFormat</ogc:FunctionName>
+<ogc:FunctionName nArgs="5">numberFormat2</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">numGeometries</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">numInteriorRing</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">numPoints</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">octagonalenvelope</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">offset</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">Or</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">overlaps</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">parameter</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">parseBoolean</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">parseDouble</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">parseInt</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">parseLong</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">pgNearest</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">pi</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">PointBuffers</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">pointN</ogc:FunctionName>
+<ogc:FunctionName nArgs="-7">PointStacker</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">PolygonExtraction</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">pow</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">property</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">PropertyExists</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Quantile</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">Query</ogc:FunctionName>
+<ogc:FunctionName nArgs="0">random</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">RangeLookup</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">RasterAsPointCollection</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">RasterZonalStatistics</ogc:FunctionName>
+<ogc:FunctionName nArgs="-6">RasterZonalStatistics2</ogc:FunctionName>
+<ogc:FunctionName nArgs="5">Recode</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">RectangularClip</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">relate</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">relatePattern</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">Reproject</ogc:FunctionName>
+<ogc:FunctionName nArgs="-3">rescaleToPixels</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">rint</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">round</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">round_2</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">roundDouble</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">saturate</ogc:FunctionName>
+<ogc:FunctionName nArgs="-5">ScaleCoverage</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">setCRS</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">shade</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">Simplify</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">sin</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">size</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">Snap</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">spin</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">sqrt</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">StandardDeviation</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">startAngle</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">startPoint</ogc:FunctionName>
+<ogc:FunctionName nArgs="4">strAbbreviate</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">strCapitalize</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strConcat</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strDefaultIfBlank</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strEndsWith</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strEqualsIgnoreCase</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strIndexOf</ogc:FunctionName>
+<ogc:FunctionName nArgs="4">stringTemplate</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strLastIndexOf</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">strLength</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strMatches</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">strPosition</ogc:FunctionName>
+<ogc:FunctionName nArgs="4">strReplace</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strStartsWith</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">strStripAccents</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">strSubstring</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">strSubstringStart</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">strToLowerCase</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">strToUpperCase</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">strTrim</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">strTrim2</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">strURLEncode</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">StyleCoverage</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">symDifference</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">tan</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">tint</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">toDegrees</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">toRadians</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">touches</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">toWKT</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">Transform</ogc:FunctionName>
+<ogc:FunctionName nArgs="-1">TransparencyFill</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">union</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">UnionFeatureCollection</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">Unique</ogc:FunctionName>
+<ogc:FunctionName nArgs="-2">UniqueInterval</ogc:FunctionName>
+<ogc:FunctionName nArgs="-4">VectorToRaster</ogc:FunctionName>
+<ogc:FunctionName nArgs="3">VectorZonalStatistics</ogc:FunctionName>
+<ogc:FunctionName nArgs="1">vertices</ogc:FunctionName>
+<ogc:FunctionName nArgs="2">within</ogc:FunctionName>
+</ogc:FunctionNames>
+</ogc:Functions>
+</ogc:ArithmeticOperators>
+</ogc:Scalar_Capabilities>
+<ogc:Id_Capabilities>
+<ogc:FID/>
+<ogc:EID/>
+</ogc:Id_Capabilities>
+</ogc:Filter_Capabilities>
+</wfs:WFS_Capabilities>
