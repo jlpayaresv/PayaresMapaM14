@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Capas WFS - Áreas de Trabajo y Descargas</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    input[type="text"], select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:hover td { background: #f8fafc; }
+    tr.clickable { cursor: pointer; }
+
+    .table-wrap {
+      max-height: 480px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .dl-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .btn-dl {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-dl:hover { opacity: 0.85; }
+    .btn-shp { background: #059669; }
+    .btn-kml { background: #d97706; }
+    .btn-gml { background: #7c3aed; }
+
+    .error {
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+      font-size: 0.9rem;
+    }
+
+    .status {
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="statusBox" class="status">Cargando capas desde GitHub...</div>
+    <div id="errorBox" class="error"></div>
+
+    <div class="card filter-bar">
+      <div class="controls">
+        <label for="filtroWorkspace"><strong>Filtrar por Alumno / Área:</strong></label>
+        <select id="filtroWorkspace">
+          <option value="">-- Todas las áreas --</option>
+        </select>
+        <input type="text" id="filtroTexto" placeholder="Buscar capa, título o alumno...">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Áreas de Trabajo <span id="countWorkspaces" class="badge">0</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Prefijo / Alumno</th>
+                <th>URI</th>
+                <th>Capas</th>
+              </tr>
+            </thead>
+            <tbody id="tablaWorkspaces"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Capas Publicadas <span id="countCapas" class="badge">0</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Alumno / Área</th>
+                <th>Capa</th>
+                <th>Título</th>
+                <th>Descargar</th>
+              </tr>
+            </thead>
+            <tbody id="tablaCapas"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configura aquí tu URL del XML en GitHub y la URL base de GeoServer
+    const GITHUB_XML_URL = "https://jlpayaresv.github.io/PayaresMapaM14/GetCapabilities.xml";
+    const GEOSERVER_BASE_URL = "https://geoserver.idesinde.com:8443/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature";
+
+    const IGNORAR_NS = new Set(["xsi", "wfs", "ows", "gml", "ogc", "xlink", "xml"]);
+    let datosWorkspaces = [];
+    let datosCapas = [];
+    let baseUrlActual = normalizarBaseUrl(GEOSERVER_BASE_URL);
+
+    const errorBox = document.getElementById("errorBox");
+    const statusBox = document.getElementById("statusBox");
+    const filtroWorkspace = document.getElementById("filtroWorkspace");
+    const filtroTexto = document.getElementById("filtroTexto");
+
+    filtroWorkspace.addEventListener("change", renderizarTablas);
+    filtroTexto.addEventListener("input", renderizarTablas);
+
+    function normalizarUrlGitHub(raw) {
+      let url = (raw || "").trim();
+      if (!url) return "";
+      const blobMatch = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+      if (blobMatch) {
+        const [, owner, repo, rest] = blobMatch;
+        url = `https://raw.githubusercontent.com/${owner}/${repo}/${rest}`;
+      }
+      return url;
+    }
+
+    function normalizarBaseUrl(raw) {
+      let url = (raw || "").trim().replace(/\/+$/, "");
+      url = url.replace(/\/(wfs|ows|wms)(\?.*)?$/i, "");
+      return url;
+    }
+
+    function mostrarError(msg) {
+      errorBox.innerHTML = msg;
+      errorBox.style.display = msg ? "block" : "none";
+    }
+
+    function ocultarEstado() {
+      statusBox.style.display = "none";
+    }
+
+    async function leerXmlDesdeGitHub() {
+      mostrarError("");
+      const rawUrl = normalizarUrlGitHub(GITHUB_XML_URL);
+      if (!rawUrl) {
+        ocultarEstado();
+        mostrarError("Configura la constante GITHUB_XML_URL en el código.");
+        return;
+      }
+
+      try {
+        const resp = await fetch(rawUrl, { cache: "no-store" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} (${resp.statusText})`);
+        }
+        const xmlText = await resp.text();
+        ocultarEstado();
+        parsearXML(xmlText);
+      } catch (err) {
+        ocultarEstado();
+        mostrarError(
+          `No se pudo leer el XML desde GitHub (${escaparHTML(err.message)}). ` +
+          `Verifica que GITHUB_XML_URL sea pública y accesible.`
+        );
+      }
+    }
+
+    function parsearXML(texto) {
+      mostrarError("");
+      if (!texto) {
+        mostrarError("El archivo XML está vacío.");
+        return;
+      }
+
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(texto, "application/xml");
+
+      if (xmlDoc.querySelector("parsererror")) {
+        mostrarError("El contenido obtenido desde GitHub no es un XML válido.");
+        return;
+      }
+
+      const root = xmlDoc.documentElement;
+      const wsMap = new Map();
+
+      for (const attr of root.attributes) {
+        if (attr.name.startsWith("xmlns:")) {
+          const prefijo = attr.name.slice(6);
+          if (!IGNORAR_NS.has(prefijo)) {
+            wsMap.set(prefijo, { prefijo, uri: attr.value, conteo: 0 });
+          }
+        }
+      }
+
+      datosCapas = [];
+      const featureTypes = xmlDoc.getElementsByTagNameNS("*", "FeatureType");
+
+      for (const ft of featureTypes) {
+        const nameEl = ft.getElementsByTagNameNS("*", "Name")[0];
+        const titleEl = ft.getElementsByTagNameNS("*", "Title")[0];
+
+        const fullName = nameEl ? nameEl.textContent.trim() : "";
+        const titulo = titleEl ? titleEl.textContent.trim() : "";
+
+        if (!fullName) continue;
+
+        let workspace = "(sin prefijo)";
+        let capa = fullName;
+
+        if (fullName.includes(":")) {
+          const partes = fullName.split(":");
+          workspace = partes[0];
+          capa = partes.slice(1).join(":");
+        }
+
+        if (!wsMap.has(workspace) && workspace !== "(sin prefijo)") {
+          wsMap.set(workspace, { prefijo: workspace, uri: "-", conteo: 0 });
+        }
+        if (wsMap.has(workspace)) {
+          wsMap.get(workspace).conteo++;
+        }
+
+        datosCapas.push({ workspace, fullName, capa, titulo });
+      }
+
+      datosWorkspaces = Array.from(wsMap.values()).sort((a, b) =>
+        a.prefijo.localeCompare(b.prefijo)
+      );
+
+      actualizarSelectWorkspaces();
+      renderizarTablas();
+    }
+
+    function construirUrlDescarga(fullName, formato) {
+      const typeName = encodeURIComponent(fullName);
+      const wfsBase = `${baseUrlActual}/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=${typeName}`;
+
+      switch (formato) {
+        case "SHP":
+          return `${wfsBase}&outputFormat=SHAPE-ZIP`;
+        case "KML":
+          return `${wfsBase}&outputFormat=application%2Fvnd.google-earth.kml%2Bxml`;
+        case "GML":
+          return `${baseUrlActual}/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=${typeName}&outputFormat=GML3`;
+        default:
+          return wfsBase;
+      }
+    }
+
+    function actualizarSelectWorkspaces() {
+      filtroWorkspace.innerHTML = '<option value="">-- Todas las áreas --</option>';
+      datosWorkspaces.forEach((ws) => {
+        const opt = document.createElement("option");
+        opt.value = ws.prefijo;
+        opt.textContent = `${ws.prefijo} (${ws.conteo} capas)`;
+        filtroWorkspace.appendChild(opt);
+      });
+    }
+
+    function seleccionarWorkspaceDesdeTabla(prefijo) {
+      filtroWorkspace.value = filtroWorkspace.value === prefijo ? "" : prefijo;
+      renderizarTablas();
+    }
+
+    function renderizarTablas() {
+      const wsSel = filtroWorkspace.value.toLowerCase();
+      const q = filtroTexto.value.trim().toLowerCase();
+
+      const wsFiltrados = datosWorkspaces.filter((ws) => {
+        const coincideSelect = !wsSel || ws.prefijo.toLowerCase() === wsSel;
+        const coincideTexto =
+          !q ||
+          ws.prefijo.toLowerCase().includes(q) ||
+          ws.uri.toLowerCase().includes(q);
+        return coincideSelect && coincideTexto;
+      });
+
+      const tbodyWs = document.getElementById("tablaWorkspaces");
+      tbodyWs.innerHTML = wsFiltrados
+        .map(
+          (ws) => `
+          <tr class="clickable" title="Clic para filtrar por este alumno" onclick="seleccionarWorkspaceDesdeTabla('${escaparHTML(ws.prefijo)}')">
+            <td><strong>${escaparHTML(ws.prefijo)}</strong></td>
+            <td>${escaparHTML(ws.uri)}</td>
+            <td>${ws.conteo}</td>
+          </tr>`
+        )
+        .join("");
+      document.getElementById("countWorkspaces").textContent = wsFiltrados.length;
+
+      const capasFiltradas = datosCapas.filter((c) => {
+        const coincideSelect = !wsSel || c.workspace.toLowerCase() === wsSel;
+        const coincideTexto =
+          !q ||
+          c.fullName.toLowerCase().includes(q) ||
+          c.titulo.toLowerCase().includes(q) ||
+          c.workspace.toLowerCase().includes(q);
+        return coincideSelect && coincideTexto;
+      });
+
+      const tbodyCapas = document.getElementById("tablaCapas");
+      tbodyCapas.innerHTML = capasFiltradas
+        .map((c) => {
+          const urlShp = construirUrlDescarga(c.fullName, "SHP");
+          const urlKml = construirUrlDescarga(c.fullName, "KML");
+          const urlGml = construirUrlDescarga(c.fullName, "GML");
+
+          return `
+            <tr>
+              <td><strong>${escaparHTML(c.workspace)}</strong></td>
+              <td>${escaparHTML(c.capa)}</td>
+              <td>${escaparHTML(c.titulo)}</td>
+              <td>
+                <div class="dl-group">
+                  <a class="btn-dl btn-shp" href="${urlShp}" target="_blank" rel="noopener" title="Descargar Shapefile (.zip)">SHP</a>
+                  <a class="btn-dl btn-kml" href="${urlKml}" target="_blank" rel="noopener" title="Descargar KML para Google Earth">KML</a>
+                  <a class="btn-dl btn-gml" href="${urlGml}" target="_blank" rel="noopener" title="Descargar GML3">GML</a>
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+      document.getElementById("countCapas").textContent = capasFiltradas.length;
+    }
+
+    function escaparHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    leerXmlDesdeGitHub();
+  </script>
+</body>
+</html>
