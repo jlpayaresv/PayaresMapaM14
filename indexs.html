@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>José Luis Payares Varela | Perfil profesional</title>
+<style>
+:root{
+  --ink:#243746; --muted:#647582; --accent:#397b78; --accent-dark:#285f5d;
+  --paper:#ffffff; --canvas:#eef2f1; --line:#dce5e2; --soft:#f3f7f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.65}
+a{color:var(--accent-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.nav{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.03em;font-size:.95rem}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.nav-links a{color:inherit}
+main{max-width:1120px;margin:36px auto;padding:0 24px}
+.hero{background:linear-gradient(120deg,#fff 0%,#f4f8f6 100%);border:1px solid var(--line);border-radius:22px;padding:44px;display:grid;grid-template-columns:1fr 230px;gap:36px;align-items:center;box-shadow:0 12px 35px rgba(35,60,55,.06)}
+.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}
+.role{font-size:1.15rem;color:var(--muted);font-weight:550;margin:0 0 18px}
+.lead{max-width:720px;color:#52636d;font-size:1.02rem}
+.hero-photo{width:210px;height:250px;object-fit:cover;object-position:center 25%;border-radius:16px;border:6px solid white;box-shadow:0 8px 26px rgba(30,50,50,.13)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;border:1px solid var(--accent)}
+.btn.secondary{background:white;color:var(--accent-dark);border-color:var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 34px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px}
+.metric strong{display:block;font-size:1.35rem;color:var(--accent-dark)}
+.metric span{font-size:.84rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:82px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+.sidebar h3{font-size:.9rem;margin:0 0 12px}
+.sidebar a{display:block;padding:7px 0;color:var(--muted);font-size:.9rem}
+.sidebar .contact{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:.87rem;overflow-wrap:anywhere}
+.content{min-width:0}
+.section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:20px;scroll-margin-top:90px}
+.section h2{font-size:1.35rem;letter-spacing:-.02em;margin:0 0 20px;display:flex;align-items:center;gap:11px}
+.section h2:before{content:"";width:5px;height:24px;background:var(--accent);border-radius:5px}
+.section-intro{color:var(--muted);margin-top:-10px}
+.timeline{border-left:2px solid #dce9e5;margin-left:7px;padding-left:22px}
+.item{position:relative;margin:0 0 22px}
+.item:last-child{margin-bottom:0}
+.item:before{content:"";position:absolute;left:-29px;top:8px;width:11px;height:11px;background:var(--accent);border:3px solid #e8f1ee;border-radius:50%}
+.item h3{font-size:1rem;margin:0}
+.meta{color:var(--accent-dark);font-weight:700;font-size:.85rem;margin:3px 0 6px}
+.item p{margin:5px 0;color:#5c6b73}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:var(--soft);border:1px solid #e0eae6;color:#45645f;padding:6px 10px;border-radius:20px;font-size:.82rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:var(--soft);border:1px solid #e3ebe7;border-radius:11px;padding:16px}
+.card h3{font-size:.98rem;margin:0 0 5px}
+.card p{font-size:.9rem;color:var(--muted);margin:0}
+.pub{padding:0 0 15px;margin:0 0 15px;border-bottom:1px solid var(--line)}
+.pub:last-child{border:0;margin:0;padding:0}
+.pub p{margin:5px 0;color:#566770}
+.pub a{font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:28px 10px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;text-align:left;padding:30px}
+ .hero-photo{grid-row:1;width:150px;height:175px}
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static}
+ .nav{align-items:flex-start;flex-direction:column}
+ .nav-links{gap:12px}
+}
+@media(max-width:560px){
+ main{padding:0 12px;margin:18px auto}
+ .hero{padding:23px}
+ .section{padding:21px}
+ .metrics{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+}
+@media print{
+ body{background:white}
+ .site-header,.sidebar,.actions{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ .hero,.section,.metric{box-shadow:none;break-inside:avoid}
+ .layout{display:block}
+ .section{border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+<main>
+ <section class="hero" id="perfil">
+  <div>
+   <div class="eyebrow">Currículum profesional</div>
+   <h1>José Luis<br>Payares Varela</h1>
+   <p class="role">Ingeniero de Sistemas · Docente </p>
+   <p class="lead">Profesional con trayectoria en docencia universitaria. Experiencia en SIG, teledetección, bases de datos espaciales y aplicaciones geoespaciales orientadas al análisis territorial y oceanográfico.</p>
+   <div class="actions">
+    <a class="btn" href="mailto:jlpayares@enap.edu.co">Contactar</a>
+    <button class="btn secondary" onclick="window.print()">Imprimir / Guardar en PDF</button>
+   </div>
+  </div>
+  <img class="hero-photo" src="https://github.com/jlpayaresv/PayaresMapaM14/blob/main/FotoJLPV.jpg" alt="Fotografía de José Luis Payares Varela">
+ </section>
+
+ <div class="metrics">
+  <div class="metric"><strong>20+ años</strong><span>Experiencia profesional y docente</span></div>
+  <div class="metric"><strong>SIG + océano</strong><span>Áreas de especialización</span></div>
+  <div class="metric"><strong>Investigación</strong><span>Proyectos y publicaciones científicas</span></div>
+ </div>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <h3>Contenido</h3>
+   <a href="#perfil">Perfil profesional</a>
+   <a href="#experiencia">Experiencia</a>
+   <a href="#formacion">Formación académica</a>
+   <a href="#investigacion">Proyectos de investigación</a>
+   <a href="#publicaciones">Publicaciones y eventos</a>
+   <a href="#cursos">Cursos y actualización</a>
+   <a href="#competencias">Competencias</a>
+   <div class="contact">
+    <h3>Contacto profesional</h3>
+    <div>Cartagena de Indias, Colombia</div>
+    <div><a href="mailto:jlpayares@enap.edu.co">jlpayares@enap.edu.co</a></div>
+    <div><a href="mailto:ingjosepayaresv@gmail.com">ingjosepayaresv@gmail.com</a></div>
+   </div>
+  </aside>
+
+  <div class="content">
+   <section class="section">
+    <h2>Perfil profesional</h2>
+    <p>Ingeniero de Sistemas con experiencia en análisis, diseño e implementación de Sistemas de Información Geográfica sobre plataformas ArcGIS. Su trayectoria integra docencia, desarrollo de software, gestión de bases de datos e investigación aplicada.</p>
+    <p>Cuenta con experiencia en el uso de tecnologías geoespaciales para abordar problemáticas territoriales, ambientales y marinas, así como en el acompañamiento de procesos académicos y de formación profesional.</p>
+   </section>
+
+   <section class="section" id="experiencia">
+    <h2>Experiencia profesional</h2>
+    <div class="timeline">
+     <article class="item">
+      <h3>Escuela Naval de Cadetes “Almirante Padilla”</h3>
+      <div class="meta">Coordinador de la Maestría en Oceanografía · Mayo 2020 – Actualidad</div>
+      <p>Gestión y acompañamiento académico del programa de posgrado, articulación de actividades académicas e investigativas y seguimiento de los procesos de formación.</p>
+     </article>
+     <article class="item">
+      <h3>Escuela Naval de Cadetes “Almirante Padilla”</h3>
+      <div class="meta">Orientador de Defensa · Noviembre 2016 – Actualidad</div>
+      <p>Funciones de orientación y acompañamiento institucional en el ámbito de la defensa.</p>
+     </article>
+     <article class="item">
+      <h3>Escuela Naval de Cadetes “Almirante Padilla”</h3>
+      <div class="meta">Docente · Marzo 2005 – Noviembre 2016</div>
+      <p>Docencia en áreas relacionadas con sistemas de información geográfica, herramientas computacionales y disciplinas afines.</p>
+     </article>
+     <article class="item">
+      <h3>Fundación Universitaria Tecnológico Comfenalco</h3>
+      <div class="meta">Docente de cátedra – Sistemas de Información Geográfica · Agosto 2008 – Junio 2024</div>
+     </article>
+     <article class="item">
+      <h3>Instituto Técnico del Litoral (INSTEL)</h3>
+      <div class="meta">Docente en carreras técnicas · Febrero 2003 – Diciembre 2004</div>
+     </article>
+     <article class="item">
+      <h3>Centro de Investigaciones Oceanográficas e Hidrográficas (CIOH)</h3>
+      <div class="meta">Soporte técnico · Marzo 2003 – Diciembre 2004</div>
+     </article>
+    </div>
+   </section>
+
+   <section class="section" id="formacion">
+    <h2>Formación académica</h2>
+    <div class="timeline">
+     <article class="item">
+      <h3>Magíster en Educación</h3><div class="meta">Corporación Universitaria Minuto de Dios · 2023–2024</div>
+     </article>
+     <article class="item">
+      <h3>Especialista en Finanzas</h3><div class="meta">Universidad de Cartagena · 2010–2012</div>
+     </article>
+     <article class="item">
+      <h3>Ingeniero de Sistemas</h3><div class="meta">Universidad Tecnológica de Bolívar · 1996–2002</div>
+     </article>
+     </div>
+   </section>
+
+   <section class="section" id="investigacion">
+    <h2>Proyectos de investigación</h2>
+    <div class="cards">
+     <article class="card"><h3>Caracterización de la morfología de los fondos marinos y su relación con procesos físicos del océano</h3><p>Investigador principal · Escuela Naval de Cadetes · 2018</p></article>
+     <article class="card"><h3>Sistema de Predicción Oceánica para la Operación Portuaria – POOP Caribe</h3><p>Coinvestigador · Fundación WISE Innovations · 2015</p></article>
+     <article class="card"><h3>Plataforma tecnológica para la gestión de datos oceanográficos en Colombia basada en una IDE</h3><p>Investigador · Escuela Naval de Cadetes · 2015</p></article>
+     <article class="card"><h3>Cartografía temática del cultivo de camarón en las regiones Caribe y Pacífica</h3><p>Investigador · CENIACUA · 2015</p></article>
+     <article class="card"><h3>Estudio integral de la Isla de Manzanillo</h3><p>Investigador · Fundación WISE Innovations · 2011–2012</p></article>
+     <article class="card"><h3>Sistema de Información Territorial de los Montes de María – SITMMA</h3><p>Investigador · Universidad de Cartagena · 2010–2011</p></article>
+    </div>
+   </section>
+
+   <section class="section" id="publicaciones">
+    <h2>Publicaciones y participación académica</h2>
+    <div class="pub">
+     <strong>Patrones de oleaje a partir de un modelo óptico en la isla Cayos de Serranilla, Caribe colombiano.</strong>
+     <p>Lonin, S.; Adames, R.; Payares Varela, J. L.; Marriaga Rocha, L. (2022). <em>Boletín Científico CIOH</em>, 41(1), 63–72.</p>
+     <a href="https://doi.org/10.26640/22159045.2022.603" target="_blank" rel="noopener">Consultar publicación ↗</a>
+    </div>
+    <div class="pub">
+     <strong>Climate variability and small-scale fisheries of the Albuquerque Cays Island, insular Colombian Caribbean.</strong>
+     <p>Doria González, M. A. et al. (2022). <em>Latin American Journal of Aquatic Research</em>, 50(4), 596–609.</p>
+     <a href="https://doi.org/10.3856/vol50-issue4-fulltext-2915" target="_blank" rel="noopener">Consultar publicación ↗</a>
+    </div>
+    <div class="pub">
+     <strong>Unidades geomorfológicas y distribución de facies sedimentarias en la Isla Cayos de Alburquerque, Reserva de Biosfera Seaflower, Caribe colombiano.</strong>
+     <p>Martínez-Clavijo, S. et al. (2021). <em>Boletín de Geología</em>, 43(3), 143–164.</p>
+     <a href="https://doi.org/10.18273/revbol.v43n2-2021007" target="_blank" rel="noopener">Consultar publicación ↗</a>
+    </div>
+    <div class="pub">
+     <strong>Potencial de la electromovilidad fluvial en Colombia.</strong>
+     <p>Publicación colectiva (2024). CEIPA powered by Arizona State University.</p>
+     <a href="https://repositorio.ceipa.edu.co/entities/publication/13f8894b-e0f4-4ba2-a054-37e19fa4ee12" target="_blank" rel="noopener">Consultar publicación ↗</a>
+    </div>
+    <div class="pub">
+     <strong>Los Sistemas de Información Geográficos y su rol en la sostenibilidad ambiental.</strong>
+     <p>Ponente · Jornada Internacional de Ciencia, Tecnología e Innovación · Universidad Rafael Núñez · Cartagena, 2025.</p>
+    </div>
+    <div class="pub">
+     <strong>Implementación de una Infraestructura de Datos Espaciales para la gestión de datos oceanográficos en Colombia.</strong>
+     <p>Ponente · COLACMAR / SENALMAR · Santa Marta, 2015.</p>
+    </div>
+   </section>
+
+   <section class="section" id="cursos">
+    <h2>Cursos y formación complementaria</h2>
+    <div class="timeline">
+     <article class="item"><h3>Diplomado en Docencia Universitaria y Herramientas Pedagógicas de Enseñanza</h3><div class="meta">Escuela Naval de Cadetes · 2020</div></article>
+     <article class="item"><h3>Diplomado en Gestión de Operaciones de Exploración y Producción de Hidrocarburos Costa Afuera</h3><div class="meta">Escuela Naval de Cadetes · 2016</div></article>
+     <article class="item"><h3>Percepción Remota y Procesamiento Digital de Imágenes</h3><div class="meta">Instituto Geográfico Agustín Codazzi – CIAF · 2015</div></article>
+     <article class="item"><h3>Fundamentos en Gestión de Datos Oceanográficos</h3><div class="meta">Dirección General Marítima · 2014</div></article>
+     <article class="item"><h3>Métodos Estadísticos para el Análisis de Datos Ambientales</h3><div class="meta">Escuela Naval de Cadetes · 2014</div></article>
+     <article class="item"><h3>Gestión de Proyectos basada en la metodología PMI</h3><div class="meta">Universidad Tecnológica de Bolívar · 2013</div></article>
+     <article class="item"><h3>Modelo Hidrodinámico MOHID</h3><div class="meta">Escuela Naval de Cadetes · 2013</div></article>
+     <article class="item"><h3>SIG aplicados a la gestión ambiental</h3><div class="meta">Instituto Superior del Medio Ambiente, España · 2012</div></article>
+     <article class="item"><h3>Tecnología SIG en el Catastro</h3><div class="meta">Organización de los Estados Americanos · 2011</div></article>
+     <article class="item"><h3>Diplomado en Sistemas de Información Geográfica, Teledetección y Bases de Datos Georreferenciadas</h3><div class="meta">Escuela Naval de Cadetes · 2004</div></article>
+    </div>
+   </section>
+
+   <section class="section" id="competencias">
+    <h2>Competencias y herramientas</h2>
+    <div class="tags">
+     <span class="tag">Sistemas de Información Geográfica</span><span class="tag">ArcGIS</span><span class="tag">QGIS</span>
+     <span class="tag">Teledetección</span><span class="tag">Análisis espacial</span><span class="tag">Cartografía</span>
+     <span class="tag">Bases de datos espaciales</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span>
+     <span class="tag">Oracle</span><span class="tag">SQL Server</span><span class="tag">Desarrollo web</span>
+     <span class="tag">HTML</span><span class="tag">PHP</span><span class="tag">MATLAB</span>
+     <span class="tag">MapServer</span><span class="tag">GeoServer</span><span class="tag">Investigación aplicada</span>
+     <span class="tag">Docencia universitaria</span><span class="tag">Gestión de proyectos</span>
+    </div>
+   </section>
+  </div>
+ </div>
+ <footer>© <span id="year"></span> José Luis Payares Varela · Cartagena de Indias, Colombia</footer>
+</main>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
