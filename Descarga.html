@@ -18,7 +18,7 @@
       border-radius: 8px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       width: 100%;
-      max-width: 450px;
+      max-width: 480px;
     }
     h3 {
       margin-top: 0;
@@ -75,19 +75,16 @@
   <div class="panel-descargas">
     <h3>Descarga de Capas GeoServer</h3>
 
-    <!-- Selector 1: Espacio de trabajo (Compañeros) -->
     <label for="select-workspace">1. Compañero (Área de trabajo):</label>
     <select id="select-workspace">
       <option value="">Cargando espacios de trabajo...</option>
     </select>
 
-    <!-- Selector 2: Capas del workspace seleccionado -->
     <label for="select-capa">2. Capa publicada:</label>
     <select id="select-capa" disabled>
       <option value="">Primero selecciona un compañero</option>
     </select>
 
-    <!-- Botones de descarga -->
     <label>3. Formato de descarga:</label>
     <div class="botones-formato">
       <button class="btn-shp" onclick="descargar('SHAPE-ZIP')">SHP</button>
@@ -97,14 +94,11 @@
   </div>
 
   <script>
-    // URL directa a tu GeoServer (se usa solo para descargar los archivos)
-    const GEOSERVER_OWS_URL = "http://localhost:8080/geoserver/ows";
+    // URL real de tu GeoServer para las descargas directas
+    const GEOSERVER_OWS_URL = "https://geoserver.idesinde.com:8443/geoserver/ows";
     
-    // Archivo puente en tu mismo servidor para evitar el bloqueo CORS
+    // Archivo puente PHP en tu misma carpeta
     const PROXY_CAPABILITIES_URL = "proxy.php";
-
-    // Espacios de trabajo de ejemplo de GeoServer que deseas ocultar (opcional)
-    const WORKSPACES_EXCLUIDOS = ["topp", "tiger", "sf", "nurc", "cite", "it.geosolutions"];
 
     let inventarioCapas = {};
 
@@ -115,25 +109,31 @@
 
       try {
         const respuesta = await fetch(PROXY_CAPABILITIES_URL);
-        if (!respuesta.ok) throw new Error("Error al conectar con el proxy local");
+        if (!respuesta.ok) throw new Error("Error HTTP " + respuesta.status + " en proxy.php");
 
         const textoXml = await respuesta.text();
         const parser = new DOMParser();
         const xmlDoc = parser.parseFromString(textoXml, "text/xml");
 
+        // Verificar si proxy.php devolvió una etiqueta <error>
+        const errorNode = xmlDoc.getElementsByTagName("error")[0];
+        if (errorNode) {
+          throw new Error(errorNode.textContent);
+        }
+
         const featureTypes = xmlDoc.getElementsByTagName("FeatureType");
         inventarioCapas = {};
 
         for (let i = 0; i < featureTypes.length; i++) {
-          const nombreCompleto = featureTypes[i].getElementsByTagName("Name")[0].textContent;
+          const nameNode = featureTypes[i].getElementsByTagName("Name")[0];
+          if (!nameNode) continue;
+
+          const nombreCompleto = nameNode.textContent.trim();
           const tituloNode = featureTypes[i].getElementsByTagName("Title")[0];
-          const titulo = tituloNode ? tituloNode.textContent : "";
+          const titulo = tituloNode ? tituloNode.textContent.trim() : "";
 
           if (nombreCompleto.includes(":")) {
             const [workspace, nombreCapa] = nombreCompleto.split(":");
-
-            // Omitir espacios de trabajo de prueba
-            if (WORKSPACES_EXCLUIDOS.includes(workspace)) continue;
 
             if (!inventarioCapas[workspace]) {
               inventarioCapas[workspace] = [];
@@ -141,16 +141,18 @@
 
             inventarioCapas[workspace].push({
               id: nombreCompleto,
-              nombre: titulo || nombreCapa
+              nombre: titulo ? `${titulo} (${decodeURIComponent(nombreCapa)})` : decodeURIComponent(nombreCapa)
             });
           }
         }
 
-        // Llenar el selector de Workspaces
-        const listaWorkspaces = Object.keys(inventarioCapas).sort();
-        
+        // Ordenar alfabéticamente ignorando mayúsculas/minúsculas (ej. Payares, ChuLao, anamuro...)
+        const listaWorkspaces = Object.keys(inventarioCapas).sort((a, b) => 
+          a.toLowerCase().localeCompare(b.toLowerCase())
+        );
+
         if (listaWorkspaces.length === 0) {
-          selectWs.innerHTML = '<option value="">No se encontraron capas disponibles</option>';
+          selectWs.innerHTML = '<option value="">No se encontraron capas en el XML</option>';
           return;
         }
 
@@ -163,12 +165,11 @@
         });
 
       } catch (error) {
-        console.error("Error leyendo GeoServer:", error);
-        selectWs.innerHTML = '<option value="">Error al cargar capas (verifique proxy.php)</option>';
+        console.error("Detalle del error:", error);
+        selectWs.innerHTML = `<option value="">Error: ${error.message}</option>`;
       }
     }
 
-    // Actualizar las capas cuando se elige un compañero
     document.getElementById("select-workspace").addEventListener("change", function () {
       const wsSeleccionado = this.value;
       const selectCapa = document.getElementById("select-capa");
@@ -190,7 +191,6 @@
       });
     });
 
-    // Ejecutar descarga directa desde GeoServer
     function descargar(formato) {
       const capaId = document.getElementById("select-capa").value;
       if (!capaId) {
