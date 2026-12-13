@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Visor Geográfico</title>
+
+<!-- LIBRERÍA OPENLAYERS -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/ol@v10.6.1/ol.css">
+
+<script src="https://cdn.jsdelivr.net/npm/ol@v10.6.1/dist/ol.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    display: flex;
+    width: 100%;
+    height: 600px;
+}
+
+/* PANEL DE CAPAS */
+
+#controles {
+    width: 260px;
+    min-width: 230px;
+    padding: 15px;
+    background: #ffffff;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+#controles h3 {
+    color: #25445c;
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.capa-control {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.capa-control label {
+    font-weight: bold;
+    color: #333;
+}
+
+.capa-control input[type="range"] {
+    width: 100%;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.porcentaje {
+    display: block;
+    margin-top: 8px;
+    color: #666;
+}
+
+/* MAPA */
+
+#map {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+}
+
+.ol-zoom {
+    left: auto !important;
+    right: 10px;
+}
+
+@media(max-width: 600px) {
+
+    .contenedor {
+        flex-direction: column;
+        height: 750px;
+    }
+
+    #controles {
+        width: 100%;
+        min-width: 0;
+        max-height: 210px;
+    }
+
+    #map {
+        min-height: 400px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- PANEL DE CAPAS -->
+
+    <div id="controles">
+
+        <h3>Capas geográficas</h3>
+
+    </div>
+
+    <!-- VISOR GEOGRÁFICO -->
+
+    <div id="map"></div>
+
+</div>
+
+<script>
+
+// =====================================
+// 1. MAPA BASE GOOGLE MAPS
+// =====================================
+
+const googleBase = new ol.layer.Tile({
+
+    source: new ol.source.XYZ({
+
+        url: 'https://mt1.google.com/vt/lyrs=r&x={x}&y={y}&z={z}',
+
+        attributions: 'Google Maps'
+
+    })
+
+});
+
+googleBase.setZIndex(0);
+
+
+// =====================================
+// 2. CONFIGURACIÓN GEOSERVER
+// =====================================
+
+const servidor =
+'https://geoserver.idesinde.com:8443/geoserver/wms';
+
+
+// =====================================
+// 3. DEFINICIÓN DE CAPAS
+// =====================================
+
+const definicionCapas = [
+
+    {
+        nombre: 'Departamento de Bolívar',
+        identificador: 'Payares:Dpto_Bolivar_UTM',
+        visible: true,
+        transparencia: 100
+    },
+
+    {
+        nombre: 'Ríos de Bolívar',
+        identificador: 'Payares:Rios_Bolivar_UTM',
+        visible: true,
+        transparencia: 100
+    },
+
+    {
+        nombre: 'Peajes de Bolívar',
+        identificador: 'Payares:Peajes_Bolivar_UTM',
+        visible: true,
+        transparencia: 100
+    }
+
+];
+
+
+// =====================================
+// 4. CREAR CAPAS WMS
+// =====================================
+
+const capasGeoServer = [];
+
+definicionCapas.forEach(function(item, indice) {
+
+    const capa = new ol.layer.Tile({
+
+        source: new ol.source.TileWMS({
+
+            url: servidor,
+
+            params: {
+                'LAYERS': item.identificador,
+                'TILED': true,
+                'VERSION': '1.1.1',
+                'FORMAT': 'image/png',
+                'TRANSPARENT': true
+            },
+
+            serverType: 'geoserver'
+
+        }),
+
+        visible: item.visible,
+
+        opacity: item.transparencia / 100
+
+    });
+
+    capa.setZIndex(indice + 1);
+
+    capasGeoServer.push(capa);
+
+});
+
+
+// =====================================
+// 5. CREAR MAPA
+// =====================================
+
+const map = new ol.Map({
+
+    target: 'map',
+
+    layers: [
+        googleBase,
+        ...capasGeoServer
+    ],
+
+    view: new ol.View({
+
+        center: ol.proj.fromLonLat([-75, 9]),
+
+        zoom: 8,
+
+        minZoom: 2,
+
+        maxZoom: 20
+
+    })
+
+});
+
+
+// =====================================
+// 6. CONTROLES DE CAPAS
+// =====================================
+
+const panel = document.getElementById('controles');
+
+definicionCapas.forEach(function(item, indice) {
+
+    const capa = capasGeoServer[indice];
+
+    const control = document.createElement('div');
+
+    control.className = 'capa-control';
+
+    control.innerHTML = `
+
+        <label>
+            <input type="checkbox"
+                   class="activar-capa"
+                   ${item.visible ? 'checked' : ''}>
+            ${item.nombre}
+        </label>
+
+        <br>
+
+        <span class="porcentaje">
+            Transparencia:
+            <span class="valor">${item.transparencia}%</span>
+        </span>
+
+        <input type="range"
+               class="slider-capa"
+               min="0"
+               max="100"
+               value="${item.transparencia}">
+
+    `;
+
+    panel.appendChild(control);
+
+
+    // ACTIVAR / DESACTIVAR CAPA
+
+    const checkbox = control.querySelector('.activar-capa');
+
+    checkbox.addEventListener('change', function() {
+
+        capa.setVisible(this.checked);
+
+    });
+
+
+    // MODIFICAR TRANSPARENCIA
+
+    const slider = control.querySelector('.slider-capa');
+
+    const valor = control.querySelector('.valor');
+
+    slider.addEventListener('input', function() {
+
+        const transparencia = Number(this.value);
+
+        capa.setOpacity(transparencia / 100);
+
+        valor.textContent = transparencia + '%';
+
+    });
+
+});
+
+
+// =====================================
+// 7. ACTUALIZAR TAMAÑO DEL MAPA
+// =====================================
+
+window.addEventListener('resize', function() {
+
+    map.updateSize();
+
+});
+
+setTimeout(function() {
+
+    map.updateSize();
+
+}, 500);
+
+</script>
+
+</body>
+</html>
