@@ -94,9 +94,11 @@
   </div>
 
   <script>
-    // Conexión directa al servicio OWS de tu GeoServer
+   /// Conexión directa al servicio OWS de tu GeoServer
     const GEOSERVER_OWS_URL = "https://geoserver.idesinde.com:8443/geoserver/ows";
-    const URL_CAPABILITIES = `${GEOSERVER_OWS_URL}?service=WFS&version=1.1.0&request=GetCapabilities`;
+	// Cambia la URL directa por proxy.php:
+	const URL_CAPABILITIES = "proxy.php";
+
 
     let inventarioCapas = {};
 
